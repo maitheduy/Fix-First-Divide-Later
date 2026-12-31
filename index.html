@@ -1,0 +1,58 @@
+<!doctype html><html lang="vi"><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>Chốt trước, chia sau · S.S DUYMT</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#070e1d;color:#f2f6ff;font:15px/1.55 Arial,sans-serif}header,nav,footer{display:flex;align-items:center;justify-content:space-between;gap:8px}header{padding:18px 4%;border-bottom:1px solid #253249}small,label{font:bold 11px monospace;letter-spacing:1.5px;color:#71dfda}h1,h2{font:normal 36px Georgia,serif;margin:5px 0}h2{font-size:28px}a{color:#8de7df;text-decoration:none}a:hover{text-decoration:underline}main{display:grid;grid-template-columns:1fr 355px;min-height:calc(100dvh - 110px)}section{position:relative;min-height:630px;background:radial-gradient(ellipse,#142946 0%,transparent 68%)}canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}nav,footer{position:absolute;left:4%;right:4%;top:20px;flex-wrap:wrap}footer{top:auto;bottom:20px;color:#a5b6d0;font-size:13px}button,select{cursor:pointer;color:inherit;background:#101e34;border:1px solid #34455f;border-radius:9px;padding:10px 13px;font-size:14px}button:hover,select:hover{border-color:#8de7df}aside{background:#0e192b;border-left:1px solid #28354b;padding:30px 25px}select{width:100%;margin:12px 0 26px}p{color:#c5d1e5;margin:6px 0 20px}article{border-block:1px solid #304059;padding:18px 0;margin:18px 0}strong{display:block;font:italic 22px Georgia;text-align:center;background:#18283f;padding:16px 4px;border-radius:10px;color:var(--c)}.read{display:block;text-align:center;padding:12px;background:var(--c);color:#091429;border-radius:9px;font-weight:bold;margin:20px 0 8px}aside button{margin:4px 4px 0 0;font-size:13px}#info label{color:var(--c)}.muted{color:#99aac4;font-size:12px}body.wide main{grid-template-columns:1fr}body.wide aside{display:none}
+@media(max-width:850px){main{display:block}section{min-height:560px;height:68dvh}header{flex-wrap:wrap}h1{font-size:28px}header div:last-child{font-size:13px}footer{font-size:11px}button{padding:8px}aside{padding:20px}small{letter-spacing:1px}}
+</style>
+<header><div><small>NGHIÊN CỨU PHƯƠNG PHÁP GIẢNG DẠY TOÁN HỌC</small><h1>Chốt trước, chia sau</h1><i>Fix First, Divide Later</i></div><div><b>S.S DUYMT</b>　<a target=_blank href="https://orcid.org/0009-0009-8735-6264">ORCID 0009-0009-8735-6264 ↗</a></div></header>
+<main><section><canvas id=map aria-label="Sơ đồ 3D của 10 bài. Dùng phím trái và phải để chuyển bài."></canvas>
+<nav><button id=spin>▷　Tự xoay</button><button id=panel>Ẩn chi tiết　›</button></nav>
+<footer><span>Kéo để xoay · Chọn nút để đọc</span><div><button onclick="scaleBy(.88)">−</button> <button onclick="resetView()">Đặt lại</button> <button onclick="scaleBy(1.14)">+</button></div></footer></section>
+<aside><small>DANH MỤC　/　10 BÀI</small><select id=list aria-label="Chọn bài"></select><div id=info></div></aside></main>
+<script>
+const D=[
+['Lãi suất kép',25822302,'Chốt trước, chia sau — Lãi suất kép','Lãi suất danh nghĩa r trong một năm.','Chia năm thành n kỳ, mỗi kỳ áp dụng lãi suất r/n. Khi tăng số kỳ, hệ số tăng trưởng tiến tới đâu?','(1 + r/n)ⁿ → eʳ',[2,3]],
+['Phân phối Poisson',25831108,'Chốt trước, chia sau — Phân phối Poisson','Số lần xuất hiện kỳ vọng λ trong cả khoảng.','Thử n lần độc lập với xác suất thành công λ/n. Khi n tăng, xác suất có đúng k lần thành công tiến tới giá trị nào?','P(X = k) = exp(−λ) λᵏ/k!',[1,8]],
+['Công thức Euler',25831652,'Chốt trước, chia sau — Công thức Euler','Góc quay θ trên mặt phẳng phức.','Nhân liên tiếp n lần với 1 + iθ/n. Khi n tăng, độ dài và góc của tích thay đổi ra sao?','eⁱᶿ = cos θ + i sin θ',[1,4]],
+['Đường cong chuông',25833549,'Đường tròn trốn ở đâu trong hình chuông?','Tổng bình phương khoảng cách x² + y² = r².','Nhân hai hàm chuông rồi chia mặt phẳng thành các vành tròn mỏng. Vì sao mọi điểm trên một đường tròn đồng tâm có cùng độ cao?','exp(−r²/2) · 2πr dr',[3,5]],
+['Từ nhiều đến tranh',25834160,'Làm sao từ nhiều vẽ ra được tranh?','Thử lấy một ảnh có kích thước cố định.','Chia ảnh thành các ô, đặt một giá trị sáng vào mỗi ô. Khi tăng số ô, chi tiết nào bắt đầu hiện ra?','Δx = chiều rộng / số cột',[4,6]],
+['Mức rò rỉ',25834408,'Nếu tổng mức rò rỉ đã được chốt, ta còn được phép hỏi bao nhiêu câu?','Ngân sách riêng tư ε cho cả chuỗi câu hỏi.','Trong mô hình cộng dồn cơ bản, nếu mỗi câu dùng δ₀ > 0 đơn vị ngân sách, ta bảo đảm được bao nhiêu câu trong hạn mức?','n · δ₀ ≤ ε',[5,7]],
+['Achilles và rùa',25835862,'Nếu quãng đường đã được chốt, vì sao chia vô hạn lần mà Achilles vẫn đuổi kịp rùa?','Khoảng cách ban đầu d và hai vận tốc vₐ > vᵣ > 0.','Mỗi chặng kết thúc tại vị trí trước đó của rùa. Thời gian từng chặng giảm theo tỉ số vᵣ/vₐ. Tổng thời gian là bao nhiêu?','T = d / (vₐ − vᵣ)',[6,1]],
+['Khách sạn',25836178,'Nếu số khách đã được chốt bằng đúng số phòng, vì sao để khách tự chọn phòng ngẫu nhiên thì hơn một phần ba khách sạn vẫn trống?','n khách và n phòng.','Mỗi khách chọn đều và độc lập. Xét một phòng cố định. Xác suất cả n khách đều bỏ qua phòng ấy cũng là tỉ lệ phòng trống kỳ vọng.','(1 − 1/n)ⁿ → 1/e',[2,9]],
+['Chọn ứng viên',25838504,'Nếu số ứng viên đã được chốt, vì sao nên bỏ qua 37% người đầu tiên rồi mới bắt đầu chọn?','n ứng viên đến theo thứ tự ngẫu nhiên, mục tiêu là chọn người giỏi nhất.','Quan sát k người đầu, rồi chọn người đầu tiên vượt tất cả người trước. Khi n lớn, tỉ lệ quan sát tối ưu tiến gần bao nhiêu?','k/n → 1/e ≈ 36,8%',[8,2]],
+['Hằng số e',25838767,'Nếu chỉ được chốt một con số cho cả chín câu chuyện, vì sao đó phải là e, mà không phải số nào khác?','Giữ nguyên tổng mức tăng danh nghĩa bằng 1.','Chia thành n bước rồi ghép lại bằng phép nhân. So sánh kết quả với xác suất một phòng bị bỏ trống ở bài 8. Vì sao hai giới hạn nghịch đảo nhau?','lim (1 + 1/n)ⁿ = e ≈ 2,71828',[1,8,9]]]
+let sel=9,yaw=0,pitch=0,zoom=1,auto=false,drag,pts=[],W,H
+const c=map.getContext('2d'),tau=2*Math.PI,num=i=>String(i+1).padStart(2,'0'),color=i=>['#66e6df','#bba0ff','#ffad85','#ffda83'][Math.floor(i/3)]
+D.forEach((d,i)=>list.add(new Option(num(i)+'　'+d[0],i)))
+function choose(i){sel=i;list.value=i;let [name,id,title,a,b,f,r]=D[i];info.style.setProperty('--c',color(i));info.innerHTML='<label>BÀI '+num(i)+'　/　'+(i==9?'TỔNG KẾT':'ỨNG DỤNG')+'</label><h2>'+title+'</h2><article><div class=muted>Gợi ý giảng dạy do ứng dụng biên soạn</div><br><label>CHỐT TRƯỚC</label><p>'+a+'</p><label>CHIA SAU</label><p>'+b+'</p><strong>'+f+'</strong></article><label>ĐỌC TIẾP</label><br>'+r.map(j=>'<button onclick="choose('+(j-1)+')">'+num(j-1)+' · '+D[j-1][0]+'</button>').join('')+'<a class=read target=_blank href="https://zenodo.org/records/'+id+'">Đọc bài trên Zenodo　↗</a><center class=muted>Zenodo · '+id+'</center>';draw()}
+list.onchange=()=>choose(+list.value)
+function draw(){if(!W)return;let m=W<550,R=Math.min(W*(m?.36:.37),(H-195)*.49)*zoom,X=W/2,Y=H/2-6
+c.clearRect(0,0,W,H)
+for(let i=1;i<450;i++){c.fillStyle='rgba(162,207,255,'+(.13+i%7*.055)+')';c.fillRect((i*137.173%1)*W,(i*i*.71931%1)*H,i%4?1:2,1.4)}
+function project(t,z){let x=Math.sin(t),y=-Math.cos(t),u=x*Math.cos(yaw)+z*Math.sin(yaw),v=z*Math.cos(yaw)-x*Math.sin(yaw),k=1/(1-.22*(v*Math.cos(pitch)+y*Math.sin(pitch)));return [X+R*u*k,Y+R*(y*Math.cos(pitch)-v*Math.sin(pitch))*k,k]}
+pts=D.map((_,i)=>i==9?[X,Y,1]:project(i*tau/9,.38*Math.sin(i*tau/3)))
+for(let j=0;j<4;j++){c.beginPath();for(let i=0;i<=240;i++){let t=tau*i/240,[x,y]=project(t,.38*Math.sin(3*t));if(j){let a=j*1.047;x=X+R*(Math.cos(t)*Math.cos(a)-.43*Math.sin(t)*Math.sin(a));y=Y+R*(Math.cos(t)*Math.sin(a)+.43*Math.sin(t)*Math.cos(a))}c.lineTo(x,y)}c.strokeStyle=j?'#77aee824':'#92caee55';c.stroke()}
+function edge(i,j,col){c.beginPath();c.moveTo(...pts[i].slice(0,2));c.lineTo(...pts[j].slice(0,2));c.strokeStyle=col;c.stroke()}
+for(let i=0;i<9;i++)edge(9,i,color(i)+(sel==i?'ff':'65'))
+if(sel!=9){c.setLineDash([4,6]);D[sel][6].forEach(j=>edge(sel,j-1,'#ffffff99'));c.setLineDash([])}
+c.textAlign='center';c.textBaseline='middle'
+pts.forEach(([x,y,k],i)=>{let h=i==9,r=(h?m?28:42:m?15:21)*k,col=color(i)
+let g=c.createRadialGradient(x,y,0,x,y,r*2.4);g.addColorStop(0,col+'60');g.addColorStop(1,col+'00');c.fillStyle=g;c.fillRect(x-r*2.4,y-r*2.4,r*4.8,r*4.8)
+function circle(s){c.beginPath();c.arc(x,y,s,0,tau)}
+circle(r);c.fillStyle=h||sel==i?col:'#102039';c.fill();c.strokeStyle=col;c.stroke();if(h||sel==i){circle(r+5);c.stroke()}
+c.fillStyle=h||sel==i?'#10182a':col;c.font=h?'italic '+r*1.55+'px Georgia':'bold '+(m?12:15)+'px monospace';c.fillText(h?'e':num(i),x,y)
+c.font='bold '+(m?11:14)+'px Arial';let s=h?'10 · Hằng số e':D[i][0],w=c.measureText(s).width+12,l=Math.max(w/2+3,Math.min(W-w/2-3,x)),b=y+r+18;c.fillStyle='#091426ee';c.fillRect(l-w/2,b-11,w,22);c.fillStyle=h?col:'#edf5ff';c.fillText(s,l,b);pts[i].push(l,b,w,r)})}
+new ResizeObserver(()=>{W=map.clientWidth;H=map.clientHeight;let d=devicePixelRatio;map.width=W*d;map.height=H*d;c.setTransform(d,0,0,d,0,0);draw()}).observe(map)
+function play(v){auto=v;spin.textContent=v?'Ⅱ　Dừng xoay':'▷　Tự xoay'}
+spin.onclick=()=>play(!auto)
+function tick(){if(auto){yaw+=.003;draw()}requestAnimationFrame(tick)}tick()
+function resetView(){yaw=pitch=0;zoom=1;play(false);draw()}
+function scaleBy(f){zoom=Math.max(.55,Math.min(2,zoom*f));draw()}
+map.onwheel=e=>{e.preventDefault();scaleBy(Math.exp(-e.deltaY*.001))} 
+map.onpointerdown=e=>{play(false);map.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY,yaw,pitch]}
+map.onpointermove=e=>{if(drag){yaw=drag[2]+(e.clientX-drag[0])*.007;pitch=drag[3]+(e.clientY-drag[1])*.007;draw()}}
+panel.onclick=()=>{panel.textContent=document.body.classList.toggle('wide')?'‹　Hiện chi tiết':'Ẩn chi tiết　›'}
+map.onpointercancel=()=>drag=null
+map.onpointerup=e=>{if(drag&&Math.hypot(e.clientX-drag[0],e.clientY-drag[1])<6){let i=pts.findIndex(([x,y,k,l,b,w,r])=>Math.hypot(e.offsetX-x,e.offsetY-y)<r+6||Math.abs(e.offsetX-l)<w/2&&Math.abs(e.offsetY-b)<12);if(i>=0){if(document.body.classList.contains('wide'))panel.click();choose(i);if(innerWidth<=850)info.scrollIntoView({behavior:'smooth'})}}drag=null}
+onkeydown=e=>{if(e.target!=list&&['ArrowRight','ArrowLeft'].includes(e.key))choose((sel+(e.key=='ArrowRight'?1:9))%10)}
+choose(9)
+</script></html>
